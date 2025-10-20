@@ -1,0 +1,669 @@
+/* Dynamic / animated theme style for NyaAI Legal Assistant
+   NOTE: Only CSS changed. IDs/classes preserved for JS compatibility.
+*/
+
+/* -- Config & animated theme variables -- */
+:root {
+    --bg-base: #f7f7f8;
+    --panel-bg: #ffffff;
+    --muted: #8e8ea0;
+    --radius: 8px;
+    --max-width: 800px;
+
+    /* animated hue variable (0 - 360). We'll animate this via keyframes. */
+    --theme-h: 200;
+
+    /* derived colors (use HSL so hue rotation looks natural) */
+    --accent: hsl(var(--theme-h), 72%, 45%);
+    --accent-2: hsl(calc(var(--theme-h) + 45), 68%, 55%);
+    --accent-3: hsl(calc(var(--theme-h) + 120), 62%, 52%);
+    --green: hsl(calc(var(--theme-h) - 60), 65%, 40%);
+    --sidebar-dark: hsl(calc(var(--theme-h) - 180), 12%, 10%);
+    --text-primary: #343541;
+    --text-muted: #6e6e80;
+}
+
+/* animate the theme hue slowly to produce random-feeling shifts */
+@keyframes themeHue {
+    0% {
+        --theme-h: 200;
+    }
+
+    20% {
+        --theme-h: 260;
+    }
+
+    40% {
+        --theme-h: 120;
+    }
+
+    60% {
+        --theme-h: 320;
+    }
+
+    80% {
+        --theme-h: 40;
+    }
+
+    100% {
+        --theme-h: 200;
+    }
+}
+
+/* optional subtle per-element jitter to break uniformity */
+@keyframes subtleJitter {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-1px);
+        opacity: 0.99;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Base resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-base);
+    overflow: hidden;
+    color: var(--text-primary);
+    animation: themeHue 28s linear infinite;
+}
+
+/* main layout */
+.app-container {
+    display: flex;
+    height: 100vh;
+    gap: 18px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+
+    /* animated gradient background */
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--sidebar-dark) 70%, transparent),
+            color-mix(in srgb, var(--accent) 6%));
+    position: relative;
+    overflow: hidden;
+}
+
+/* soft animated overlay to create shifting color */
+.sidebar::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.03), var(--accent-2), rgba(0, 0, 0, 0.05));
+    filter: blur(40px) saturate(120%);
+    transform: rotate(12deg) translateY(-20%);
+    opacity: 0.9;
+    animation: subtleJitter 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.sidebar-header {
+    padding: 20px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    z-index: 1;
+}
+
+/* Brand/title */
+.sidebar-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: color-mix(in srgb, white 90%, var(--accent));
+}
+
+/* New chat button with animated gradient */
+.new-chat-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border: 0;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+    z-index: 2;
+}
+
+.new-chat-btn:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 14px 40px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* History */
+.chat-history {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    z-index: 1;
+}
+
+/* each chat item uses accent outline and animated hover tint */
+.chat-item {
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.92);
+    transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.12s;
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    border: 1px solid transparent;
+}
+
+.chat-item:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.chat-item.active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    border-left: 4px solid var(--accent-3);
+}
+
+/* title & preview */
+.chat-item-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+}
+
+.chat-item-preview {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* footer */
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    z-index: 1;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-item span {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.stat-item label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(20, 30, 60, 0.04);
+}
+
+/* Chat container */
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    min-height: 0;
+}
+
+/* Welcome Message */
+.welcome-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 48px;
+    color: var(--text-primary);
+}
+
+/* headings */
+.welcome-content h1 {
+    font-size: 32px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.welcome-content p {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+/* example items - apply slight animated border color */
+.example-questions h3 {
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.example-item {
+    background: linear-gradient(180deg, #ffffff, #fbfbff);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 8px 0;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.example-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent-2) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 22%, rgba(0, 0, 0, 0.04));
+}
+
+/* Messages - center area */
+.messages {
+    padding: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* each message */
+.message {
+    margin-bottom: 22px;
+    animation: fadeIn 0.28s ease;
+    display: block;
+}
+
+.message-content {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    align-content: flex-start;
+}
+
+/* avatar boxes use animated gradient backgrounds */
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    color: white;
+    background: linear-gradient(45deg, var(--accent), var(--accent-2));
+    transition: filter 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 18px rgba(34, 40, 60, 0.06);
+}
+
+/* user vs assistant distinct animations but derived from theme */
+.user-avatar {
+    background: linear-gradient(45deg, var(--green), color-mix(in srgb, var(--green) 50%, white 10%));
+}
+
+.assistant-avatar {
+    background: linear-gradient(45deg, var(--accent-2), var(--accent-3));
+}
+
+/* message text */
+.message-text {
+    flex: 1;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: linear-gradient(180deg, #ffffff, #fbfbff);
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(16, 24, 40, 0.04);
+}
+
+/* user-style bubble */
+.user-message .message-text {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--green) 8%, #fff), #f7fff9);
+    border-radius: 18px 18px 4px 18px;
+    display: inline-block;
+    max-width: 80%;
+    border: 1px solid color-mix(in srgb, var(--green) 12%, rgba(0, 0, 0, 0.04));
+}
+
+/* assistant bubble */
+.assistant-message .message-text {
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* text styles in message */
+.message-text p {
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.message-text strong {
+    font-weight: 700;
+    color: color-mix(in srgb, var(--accent) 40%, #202123);
+}
+
+/* Sources block with animated accent border */
+.sources-container {
+    margin-top: 14px;
+    padding: 12px;
+    background: linear-gradient(180deg, #fff, #fbfcff);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 6px 18px rgba(10, 18, 30, 0.02);
+}
+
+.sources-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.source-item {
+    margin: 6px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+}
+
+.source-confidence {
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    color: white;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    min-width: 44px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.source-text {
+    flex: 1;
+    color: var(--text-primary);
+}
+
+/* Input area */
+.input-container {
+    padding: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    background: var(--panel-bg);
+}
+
+.input-wrapper {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(180deg, #fff, #fbfbff);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 12px;
+    padding: 12px 54px 12px 16px;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 12px 30px rgba(16, 24, 40, 0.04);
+    transition: box-shadow .18s ease;
+}
+
+.input-wrapper:focus-within {
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--accent-2) 10%, rgba(0, 0, 0, 0.06));
+}
+
+#messageInput {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: transparent;
+    max-height: 200px;
+    min-height: 24px;
+}
+
+#messageInput::placeholder {
+    color: var(--muted);
+}
+
+/* send button uses accent and subtle animation */
+.send-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.send-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.02);
+}
+
+.send-btn:disabled {
+    background: #e6e6e9;
+    cursor: not-allowed;
+    box-shadow: none;
+    color: #9aa0ad;
+}
+
+/* input footer */
+.input-footer {
+    max-width: var(--max-width);
+    margin: 8px auto 0;
+    text-align: center;
+}
+
+.input-footer small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Loading overlay (preserve structure for JS) */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 14, 18, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    color: white;
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.18);
+    border-top-color: var(--accent);
+    animation: spin 1s linear infinite;
+    margin-bottom: 14px;
+}
+
+/* typing indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 0;
+    color: var(--muted);
+}
+
+.typing-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: .14s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: .28s;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes typing {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: .85;
+    }
+
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+        transition: width 0.3s;
+    }
+
+    .sidebar.open {
+        width: 260px;
+    }
+
+    .welcome-content h1 {
+        font-size: 24px;
+    }
+
+    .welcome-content p {
+        font-size: 16px;
+    }
+
+    .messages {
+        padding: 16px;
+    }
+
+    .input-container {
+        padding: 16px;
+    }
+
+    .user-message .message-text {
+        max-width: 90%;
+    }
+
+    /* composer on small devices should be centered */
+    .input-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Scrollbar styling (kept) */
+.chat-history::-webkit-scrollbar,
+.chat-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+    background: var(--bg-base);
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 3px;
+}
