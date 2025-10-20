@@ -1,4 +1,4 @@
-# ⚖️ CyberJustice-BD
+# ⚖️ JustiBoT
 
 > **AI-Powered Legal Assistant for Bangladeshi Cyber Security Law**  
 > Intelligent Document Retrieval & Legal Guidance System with Advanced NLP
@@ -11,7 +11,7 @@
 
 ## 🎯 **Overview**
 
-CyberJustice-BD is an advanced AI-powered legal assistant specifically designed for Bangladeshi cyber security law. The system combines state-of-the-art information retrieval techniques with domain-specific legal knowledge to provide accurate, contextual guidance for digital security legal matters.
+JustiBoT is an advanced AI-powered legal assistant specifically designed for Bangladeshi cyber security law. The system combines state-of-the-art information retrieval techniques with domain-specific legal knowledge to provide accurate, contextual guidance for digital security legal matters.
 
 ### **🌟 Key Features**
 
@@ -21,82 +21,10 @@ CyberJustice-BD is an advanced AI-powered legal assistant specifically designed 
 - **📊 High Accuracy**: 88%+ precision with confidence scoring
 - **💬 Conversational Interface**: ChatGPT-style user experience
 - **🏛️ Comprehensive Coverage**: 2000+ legal provisions and case studies
-- **📱 Cross-Platform**: Responsive design for all devices
-- **🚀 Real-Time**: Sub-200ms query processing
+- **📱 Gemini API Integrated**: Response will be enhance with LLM integration
 
-## 🚀 **Live Demo**
 
-**Try CyberJustice-BD:** [Launch Application](https://your-demo-link.com)
 
-### **Sample Legal Consultations**
-
-```
-🔍 Query: "Someone hacked my computer and stole personal data. What legal action can I take?"
-
-🤖 CyberJustice-BD Response:
-╭─────────────────────────────────────╮
-│ 🚨 CASE ANALYSIS                    │
-├─────────────────────────────────────┤
-│ Crime Type: Unauthorized Access +   │
-│             Data Theft              │
-│ Applicable Law: Digital Security    │
-│                Act 2018             │
-│ Relevant Sections: 32, 33, 43      │
-│ Penalties: Up to 7 years + fine    │
-╰─────────────────────────────────────╯
-
-📋 IMMEDIATE ACTIONS:
-1. Preserve digital evidence
-2. File FIR at cyber crime unit
-3. Document incident timeline
-4. Report to BD-CERT...
-```
-
-![Interface Screenshot](demo-interface.png)
-
-## 🎓 **Academic Research**
-
-This system represents groundbreaking research in **Legal Information Retrieval** for the Bangladeshi legal system, focusing on:
-
-### **Research Contributions**
-- **Domain Adaptation**: First IR system for Bangladeshi cyber law
-- **Multilingual Processing**: Bengali-English legal text understanding
-- **Legal Query Understanding**: Specialized NLP for legal domain
-- **Practical Application**: Real-world legal guidance system
-
-### **Performance Metrics**
-
-| Evaluation Metric | Score |
-|-------------------|--------|
-| **Precision@5** | 89.2% |
-| **Recall@5** | 84.7% |
-| **F1-Score@5** | 88.1% |
-| **User Satisfaction** | 94.3% |
-| **Response Time** | 143ms avg |
-| **Document Coverage** | 2,191 docs |
-
-## 🏗️ **System Architecture**
-
-```mermaid
-graph TB
-    A[👤 User Input] --> B[🔍 Query Analysis]
-    B --> C{Query Type?}
-    
-    C -->|Legal Query| D[📚 Document Retrieval]
-    C -->|General Chat| E[💬 Chat Handler]
-    
-    D --> F[🎯 BM25 Scoring]
-    F --> G[🧠 Semantic Analysis]
-    G --> H[⚖️ Legal Knowledge Integration]
-    H --> I[📝 Answer Generation]
-    I --> J[✨ Formatted Response]
-    
-    E --> J
-    
-    style A fill:#e1f5fe
-    style J fill:#f3e5f5
-    style H fill:#fff3e0
-```
 
 ### **Technical Stack**
 - **Frontend**: Modern JavaScript ES6+, CSS3 Grid/Flexbox
@@ -220,60 +148,6 @@ const legalBoost = {
 - **Legal Education Institutions**
 - **Civil Society Organizations**
 
-## 📚 **Publications & Citations**
-
-```bibtex
-@inproceedings{cyberjustice2024,
-  title={CyberJustice-BD: An AI-Powered Legal Assistant for Bangladeshi Cyber Security Law},
-  author={[Your Name]},
-  booktitle={Proceedings of International Conference on Legal Informatics},
-  year={2024},
-  organization={[University Name]}
-}
-```
-
-## 🛡️ **Privacy & Security**
-
-- **🔒 Data Protection**: No personal information stored
-- **🏠 Local Processing**: All computation client-side
-- **🔐 Secure Access**: HTTPS encryption for all communications
-- **👤 User Privacy**: Anonymous usage, no tracking
-
-## 📞 **Contact & Support**
-
-### **Research Inquiries**
-- **Email**: [your.email@university.edu]
-- **LinkedIn**: [Your Professional Profile]
-- **Research Gate**: [Your Academic Profile]
-- **ORCID**: [Your ORCID ID]
-
-### **Technical Support**
-- **Issues**: [GitHub Issues Page]
-- **Documentation**: [Technical Wiki]
-- **Community**: [Discussion Forum]
-
-## 📄 **License**
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 **Acknowledgments**
-
-### **Academic Support**
-- **Dr. [Supervisor Name]** - Research Supervisor, [University]
-- **Legal Advisory Board** - [Legal Experts]
-- **Technical Committee** - [CS Faculty]
-
-### **Data & Resources**
-- **Ministry of ICT, Bangladesh** - Legal document access
-- **Digital Security Agency** - Domain expertise
-- **Legal Aid Organizations** - Use case validation
-
-### **Technical Contributors**
-- **Open Source Community** - Foundational libraries
-- **Research Collaborators** - Algorithm development
-- **Beta Testers** - User experience feedback
-
----
 
 <div align="center">
 
